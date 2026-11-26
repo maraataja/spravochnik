@@ -1,0 +1,446 @@
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+@import "@fontsource-variable/source-serif-4/index.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ───────────── Палитра: молочный (светлая) и графитовый (тёмная) ───────────── */
+:root {
+  --radius: 0.5rem;
+
+  --background: #f4f1ea;
+  --foreground: #25272a;
+  --card: #faf8f3;
+  --card-foreground: #25272a;
+  --popover: #faf8f3;
+  --popover-foreground: #25272a;
+  --primary: #25272a;
+  --primary-foreground: #f4f1ea;
+  --secondary: #ebe7dd;
+  --secondary-foreground: #25272a;
+  --muted: #ebe7dd;
+  --muted-foreground: #6c6e70;
+  --accent: #e5e1d5;
+  --accent-foreground: #25272a;
+  --destructive: #3b3d41;
+  --border: #dcd8cb;
+  --input: #dcd8cb;
+  --ring: #8c8e90;
+
+  --code-bg: #efece3;
+  --code-border: #dedacd;
+  --rule: #cfcabb;
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #17181a;
+  --foreground: #ebe7de;
+  --card: #1d1e21;
+  --card-foreground: #ebe7de;
+  --popover: #1d1e21;
+  --popover-foreground: #ebe7de;
+  --primary: #ebe7de;
+  --primary-foreground: #17181a;
+  --secondary: #25272a;
+  --secondary-foreground: #ebe7de;
+  --muted: #25272a;
+  --muted-foreground: #9a9994;
+  --accent: #2b2d31;
+  --accent-foreground: #ebe7de;
+  --destructive: #c9c6bd;
+  --border: #2e3034;
+  --input: #2e3034;
+  --ring: #6f7073;
+
+  --code-bg: #121315;
+  --code-border: #2a2c30;
+  --rule: #3a3c40;
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", ui-serif, Georgia, serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Consolas,
+    monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-code: var(--code-bg);
+  --color-code-border: var(--code-border);
+  --color-rule: var(--rule);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  /* тонкие скроллбары в тон палитре */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--rule) transparent;
+  }
+}
+
+/* ───────────── Типографика урока ───────────── */
+.doc {
+  font-size: 1.0625rem;
+  line-height: 1.78;
+  color: var(--foreground);
+  overflow-wrap: break-word;
+}
+.doc > * + * {
+  margin-top: 1.15em;
+}
+
+.doc h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2rem, 4.2vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.doc h2 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.65rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin-top: 2.6em;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--border);
+  text-wrap: balance;
+}
+.doc h3 {
+  font-weight: 650;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  margin-top: 2em;
+  letter-spacing: -0.005em;
+}
+.doc h4 {
+  font-weight: 650;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  margin-top: 1.8em;
+}
+.doc h2 + *,
+.doc h3 + *,
+.doc h4 + * {
+  margin-top: 0.7em;
+}
+
+.doc .anchor {
+  margin-left: 0.4em;
+  color: var(--muted-foreground);
+  opacity: 0;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  transition: opacity 0.15s;
+}
+.doc :is(h2, h3):hover .anchor,
+.doc .anchor:focus-visible {
+  opacity: 0.8;
+}
+
+.doc p,
+.doc li {
+  text-wrap: pretty;
+}
+.doc a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.15s;
+}
+.doc a:hover {
+  text-decoration-color: var(--foreground);
+}
+.doc a.external::after {
+  content: " ↗";
+  font-size: 0.8em;
+  color: var(--muted-foreground);
+}
+.doc .broken-link {
+  text-decoration: underline dotted var(--muted-foreground);
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+.doc strong {
+  font-weight: 650;
+}
+.doc em {
+  font-style: italic;
+}
+
+.doc ul,
+.doc ol {
+  padding-left: 1.4em;
+}
+.doc ul {
+  list-style: none;
+}
+.doc ul > li {
+  position: relative;
+}
+.doc ul > li::before {
+  content: "";
+  position: absolute;
+  left: -1.05em;
+  top: 0.82em;
+  width: 0.38em;
+  height: 1px;
+  background: var(--muted-foreground);
+}
+.doc ol {
+  list-style: decimal;
+}
+.doc ol > li::marker {
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.doc li + li {
+  margin-top: 0.35em;
+}
+.doc li > ul,
+.doc li > ol {
+  margin-top: 0.4em;
+}
+
+.doc hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2.4em 0;
+}
+
+/* инлайн-код */
+.doc :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 0.35rem;
+  padding: 0.1em 0.38em;
+  overflow-wrap: anywhere;
+}
+
+/* цитаты */
+.doc blockquote:not(.callout) {
+  border-left: 2px solid var(--foreground);
+  padding-left: 1.1em;
+  color: var(--muted-foreground);
+  font-family: var(--font-serif);
+  font-size: 1.1em;
+  font-style: italic;
+}
+
+/* ───────────── Callout-блоки (> [!NOTE] и т.п.) ───────────── */
+.callout {
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.25rem 1.2rem;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.callout > * + * {
+  margin-top: 0.8em;
+}
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.callout-title::before {
+  content: "";
+  width: 1.4rem;
+  height: 1px;
+  background: currentColor;
+}
+.callout-note {
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--foreground);
+  border-radius: 0;
+  padding: 0.1rem 0 0.1rem 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+.callout-note .callout-title::before {
+  display: none;
+}
+.callout-tip {
+  border-style: dashed;
+}
+.callout-warning {
+  border-color: var(--foreground);
+}
+.callout-danger {
+  border: 2px solid var(--foreground);
+}
+.callout-danger .callout-title {
+  color: var(--foreground);
+}
+
+/* ───────────── Таблицы ───────────── */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+.doc th {
+  text-align: left;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  font-weight: 650;
+  color: var(--muted-foreground);
+  background: var(--secondary);
+  white-space: nowrap;
+}
+.doc th,
+.doc td {
+  padding: 0.65rem 0.95rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border);
+}
+.doc tr:last-child td {
+  border-bottom: 0;
+}
+.doc td code {
+  white-space: nowrap;
+}
+
+/* ───────────── Блок кода ───────────── */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  font-style: var(--shiki-light-font-style);
+  font-weight: var(--shiki-light-font-weight);
+  text-decoration: var(--shiki-light-text-decoration);
+}
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+  font-style: var(--shiki-dark-font-style);
+  font-weight: var(--shiki-dark-font-weight);
+  text-decoration: var(--shiki-dark-text-decoration);
+}
+.code-pre {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  tab-size: 2;
+  font-feature-settings:
+    "calt" 0,
+    "liga" 0;
+  font-variant-ligatures: none;
+}
+.code-pre pre,
+.code-pre .shiki {
+  margin: 0;
+  padding: 0;
+  background: transparent !important;
+  font: inherit;
+  white-space: pre;
+  overflow: visible;
+}
+.code-pre.wrap pre,
+.code-pre.wrap .shiki,
+.code-pre.wrap textarea {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* индикатор прочтения */
+.reading-bar {
+  transform-origin: left;
+}
+
+/* печать */
+@media print {
+  header,
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="theme-color"
+      content="#f4f1ea"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#17181a"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta
+      name="description"
+      content="Справочник разработчика: веб, JavaScript, TypeScript, Vue, Nuxt, Three.js — уроки с запуском кода прямо на странице."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Справочник разработчика</title>
+    <script>
+      // тема применяется до отрисовки — без вспышки
+      (function () {
+        try {
+          var s = JSON.parse(localStorage.getItem("kb:settings:v1") || "{}");
+          var dark =
+            s.theme === "dark" ||
+            ((!s.theme || s.theme === "system") &&
+              matchMedia("(prefers-color-scheme: dark)").matches);
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
